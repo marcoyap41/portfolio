@@ -1,4 +1,5 @@
 import { Link } from "@/types";
+import { config } from "@/data/config";
 
 const links: Link[] = [
   {
@@ -21,6 +22,15 @@ const links: Link[] = [
     href: '/#projects',
     thumbnail: '/assets/nav-link-previews/projects.png'
   },
+  ...(config.features.showDesignSection
+    ? [
+        {
+          title: 'Designs',
+          href: '/#designs',
+          thumbnail: '/assets/nav-link-previews/designs.png',
+        },
+      ]
+    : []),
   // {
   //   title: 'Skills',
   //   href: '/skills',

@@ -47,5 +47,13 @@ const config = {
     facebook: "#",
     github: "https://github.com/marcoyap41",
   },
+  features: {
+    // Flip to `false` (or set NEXT_PUBLIC_SHOW_DESIGNS=false) to hide the
+    // temporary Design Works section and restore original nav & scroll triggers.
+    showDesignSection:
+      process.env.NEXT_PUBLIC_SHOW_DESIGNS !== undefined
+        ? process.env.NEXT_PUBLIC_SHOW_DESIGNS === "true"
+        : true,
+  },
 };
 export { config };

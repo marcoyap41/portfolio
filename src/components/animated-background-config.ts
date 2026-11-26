@@ -1,4 +1,4 @@
-export type Section = "hero" | "about" | "skills" | "experience" | "projects" | "contact";
+export type Section = "hero" | "about" | "skills" | "experience" | "projects" | "designs" | "contact";
 
 export const STATES = {
   hero: {
@@ -90,6 +90,26 @@ export const STATES = {
         x: Math.PI,
         y: Math.PI / 3,
         z: Math.PI,
+      },
+    },
+  },
+  designs: {
+    desktop: {
+      scale: { x: 0.18, y: 0.18, z: 0.18 },
+      position: { x: -320, y: -180, z: 0 },
+      rotation: {
+        x: Math.PI / 8,
+        y: Math.PI / 5,
+        z: -Math.PI / 16,
+      },
+    },
+    mobile: {
+      scale: { x: 0.22, y: 0.22, z: 0.22 },
+      position: { x: 0, y: -200, z: 0 },
+      rotation: {
+        x: Math.PI / 8,
+        y: Math.PI / 6,
+        z: 0,
       },
     },
   },

@@ -10,6 +10,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { usePreloader } from "./preloader";
 import { useTheme } from "next-themes";
 import { Section, getKeyboardState } from "./animated-background-config";
+import { config } from "@/data/config";
 import { useSounds } from "./realtime/hooks/use-sounds";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 import { setSceneStatus, useSceneStatus } from "@/lib/scene-health";
@@ -186,6 +187,14 @@ const KeyboardScene = ({ maxDpr }: { maxDpr: number }) => {
     gsap.set(kbd.position, heroState.position);
 
     // Section transitions
+    if (config.features.showDesignSection) {
+      return [
+        createSectionTimeline("#skills", "skills", "hero"),
+        createSectionTimeline("#projects", "projects", "skills", "top 70%"),
+        createSectionTimeline("#designs", "designs", "projects", "top 60%"),
+        createSectionTimeline("#contact", "contact", "designs", "top 30%"),
+      ].filter(Boolean) as gsap.core.Timeline[];
+    }
     return [
       createSectionTimeline("#skills", "skills", "hero"),
       createSectionTimeline("#projects", "projects", "skills", "top 70%"),
